@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Editar curso</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/inicio">EduCurso</a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/admin">Panel admin</a></li>
+            <li><a href="/cursos">Explorar cursos</a></li>
+
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main class="crear-curso-container">
+
+    <div class="crear-curso-card">
+
+        <h1>Editar curso</h1>
+
+        <form action="/admin/curso/<%= curso.id_curso %>/editar" method="POST">
+
+            <label>Título</label>
+            <input type="text" name="titulo" value="<%= curso.titulo %>" required>
+
+            <label>Descripción</label>
+            <textarea name="descripcion" required><%= curso.descripcion %></textarea>
+
+            <button type="submit" class="btn-crear">
+                Guardar cambios
+            </button>
+
+        </form>
+
+        <div class="finalizar-contenedor">
+            <a href="/admin" class="btn-finalizar">Cancelar</a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

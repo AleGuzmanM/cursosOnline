@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear curso</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/inicio">EduCurso</a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/admin">Panel admin</a></li>
+            <li><a href="/cursos">Explorar cursos</a></li>
+
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main class="crear-curso-container">
+
+    <div class="crear-curso-card">
+
+        <h1>Crear lecciones</h1>
+
+        <form action="/admin/leccion/crear" method="POST">
+
+            <input type="hidden" name="id_modulo" value="<%= id_modulo %>">
+
+            <label>Título</label>
+            <input type="text" name="titulo" required>
+
+            <label>Contenido</label>
+            <textarea name="contenido"></textarea>
+
+            <label>Orden</label>
+            <input type="number" name="orden_leccion" required>
+
+            <button type="submit" class="btn-crear">
+                Agregar lección
+            </button>
+
+        </form>
+
+        <div class="finalizar-contenedor">
+            <a href="/admin" class="btn-finalizar">
+                Finalizar 
+            </a>
+        </div>
+
+    </div>
+
+</main>
+
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/inicio">EduCurso</a>
+    </div>
+
+    <form class="buscador" action="/cursos" method="GET">
+        <input type="text" name="buscar" placeholder="Buscar cursos...">
+        <button type="submit">&#8981;</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="/cursos">Explorar cursos</a></li>
+            <li><a href="/logout">Cerrar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="bienvenida">
+        <h2>Bienvenido, <%= usuario.nombre %></h2>
+    </section>
+
+    <h1>Panel de Administración</h1>
+
+    <!-- Crear curso -->
+    <a href="/admin/crear-curso" class="btn">+ Crear curso</a>
+
+    <div class="contenedor-cursos">
+
+        <% if (cursos.length > 0) { %>
+
+            <% cursos.forEach(curso => { %>
+
+                <div class="curso-card">
+
+                    <h3><%= curso.titulo %></h3>
+                    <p><%= curso.descripcion %></p>
+
+                    <a href="/admin/curso/<%= curso.id_curso %>" class="btn">Ver curso</a>
+
+                    <a href="/admin/curso/<%= curso.id_curso %>/editar" class="btn">Editar</a>
+
+                    <form action="/admin/curso/<%= curso.id_curso %>/eliminar" method="POST" style="display:inline;">
+                        <button type="submit" class="btn btn-danger">Eliminar</button>
+                    </form>
+
+                </div>
+
+            <% }) %>
+
+        <% } else { %>
+
+            <p>No hay cursos disponibles</p>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+</body>
+</html>

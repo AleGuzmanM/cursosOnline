@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Cursos</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/inicio">EduCurso</a></div>
+    <form class="buscador" action="/cursos" method="GET">
+        <input
+            type="text"
+            name="buscar"
+            placeholder="Buscar cursos..."
+        >
+        <button type="submit"> &#8981;</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="/cursos">Explorar cursos</a></li>
+            <li><a href="/login">Iniciar sesión</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Cursos disponibles</h1>
+
+    <!--  SOLO ADMIN  -->
+    <% if (usuario && usuario.tipo_usuario === 'admin') { %>
+        <a href="/cursos/crear" class="btn">
+            + Crear curso
+        </a>
+    <% } %>
+
+    <div class="contenedor-cursos">
+
+        <% if (cursos.length === 0) { %>
+            <p>No hay cursos disponibles.</p>
+        <% } %>
+
+        <% cursos.forEach(curso => { %>
+
+            <div class="curso-card">
+
+                <h3><%= curso.titulo %></h3>
+                <p><%= curso.descripcion %></p>
+
+                <a href="/cursos/<%= curso.id_curso %>" class="btn">
+                    Ver curso
+                </a>
+
+                <!--  BOTONES SOLO ADMIN -->
+                <% if (usuario && usuario.tipo_usuario === 'admin') { %>
+
+                    <a href="/cursos/<%= curso.id_curso %>/editar" class="btn">
+                        Editar
+                    </a>
+
+                    <a href="/cursos/<%= curso.id_curso %>/eliminar" class="btn">
+                        Eliminar
+                    </a>
+
+                <% } %>
+
+            </div>
+
+        <% }) %>
+
+    </div>
+
+</main>
+
+</body>
+</html>

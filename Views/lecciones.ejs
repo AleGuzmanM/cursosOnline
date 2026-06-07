@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lecciones</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo"><a href="/inicio">EduCurso</a></div>
+    <form class="buscador" action="/cursos" method="GET">
+        <input
+            type="text"
+            name="buscar"
+            placeholder="Buscar cursos..."
+        >
+        <button type="submit"> &#8981;</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="/cursos">Explorar cursos</a></li>
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <h1>Módulo <%= modulo.orden_modulo %>: <%= modulo.titulo %></h1>
+
+    <!-- BOTÓN AGREGAR LECCION PARA ADMIN -->
+        <% if (esAdmin) { %>
+            <a href="/admin/modulo/<%= modulo.id_modulo %>/agregar-leccion" class="btn">+ Agregar lección</a>
+        <% } %>
+
+    <section class="lecciones-container">
+
+        <% if (!lecciones || lecciones.length === 0) { %>
+            <p>No hay lecciones en este módulo.</p>
+        <% } else { %>
+
+            <% lecciones.forEach((leccion, index) => { %>
+                <div class="leccion-card">
+                    <div class="leccion-info">
+                        <h3>
+                            Lección <%= index + 1 %>: <%= leccion.titulo %>
+                        </h3>
+                    </div>
+
+                    <div class="leccion-accion">
+
+                        <!-- BOTÓN PRINCIPAL -->
+                        <a href="/leccion/<%= leccion.id_leccion %>" class="btn">
+                             <%= esAdmin ? 'Ver' : 'Comenzar' %>
+                        </a>
+
+                        <!-- BOTÓN EDITAR (ADMIN) -->
+                        <% if (esAdmin) { %>
+                            <a href="/leccion/<%= leccion.id_leccion %>/editar" class="btn">
+                                Editar
+                            </a>
+                        <% } %>
+
+                        <!-- BOTÓN ELIMINAR (ADMIN) -->
+                         <% if (esAdmin) { %>
+                            <form action="/leccion/<%= leccion.id_leccion %>/eliminar/<%= modulo.id_modulo %>" method="POST" style="display:inline;">
+                                <button type="submit" class="btn" onclick="return confirm('¿Seguro que quieres eliminar esta lección?')">
+                                    Eliminar
+                                </button>
+                            </form>
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        <% } %>
+        <!-- Botón regresar segun si es admin o usuario -->
+        <div class="contenedor-regresar">
+            <% if (esAdmin) { %>
+                <a href="/admin/curso/<%= modulo.id_curso %>" class="btn-regresar">Regresar al panel admin</a>
+            <% } else { %>
+                <a href="/contenido/<%= modulo.id_curso %>" class="btn-regresar">Regresar al curso</a>
+            <% } %>
+        </div>
+
+    </section>
+
+</main>
+
+</body>
+</html>

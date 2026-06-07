@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Inicio</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <header>
+    <div class="logo">EduCurso</div>
+    <form class="buscador" action="/cursos" method="GET">
+        <input
+            type="text"
+            name="buscar"
+            placeholder="Buscar cursos..."
+        >
+        <button type="submit"> &#8981;</button>
+    </form>
+
+    <nav>
+        <ul>
+            <li><a href="/cursos">Explorar cursos</a></li>
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<%# Muestra un mensaje de bienvenida si el usuario ha iniciado sesión %>
+<% if (usuario) { %>
+
+    <section class="bienvenida">
+        <h2>Bienvenido, <%= usuario.nombre %></h2>
+    </section>
+
+<% } %>
+
+    <section class="hero">
+
+        <div class="hero-texto">
+            <h1>Aprende nuevas habilidades</h1>
+
+            <p>Accede a cursos impartidos por expertos y desarrolla
+            competencias que te ayudarán en el mundo profesional.
+            </p>
+
+            <a href="/registro" class="btn-hero">Registrate gratis</a>
+        </div>
+
+        <div class="hero-imagen">
+            <img src="/img/imagen1.jpg" alt="Estudiante">
+        </div>
+
+    </section>
+
+    <section class="cursos-recomendados">
+
+    <h2>Cursos recomendados</h2>
+
+    <div class="contenedor-cursos">
+
+        <a href="/cursos/1" class="curso-card">
+            <h3>Curso de Excel</h3>
+            <p>Aprende a usar Excel desde cero: fórmulas, tablas y funciones básicas.</p>
+        </a>
+
+        <a href="/cursos/2" class="curso-card">
+            <h3>Desarrollo Web</h3>
+            <p>HTML, CSS y JavaScript.</p>
+        </a>
+
+        <a href="/cursos/3" class="curso-card">
+            <h3>Python para Principiantes</h3>
+            <p>Fundamentos de programación.</p>
+        </a>
+
+        <a href="/cursos/4" class="curso-card">
+            <h3>Machine Learning</h3>
+            <p>Modelos predictivos y análisis.</p>
+        </a>
+
+    </div>
+
+</section>
+
+</body>
+</html>

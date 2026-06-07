@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title><%= leccion.titulo %></title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/inicio">EduCurso</a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/cursos">Explorar cursos</a></li>
+
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section class="leccion-contenido">
+
+        <div class="cabecera-leccion">
+
+            <h1>
+                Lección <%= leccion.orden_leccion %>: <%= leccion.titulo %>
+            </h1>
+
+            <!-- SOLO USUARIOS  -->
+            <% if (usuario && usuario.tipo_usuario !== 'admin') { %>
+
+                <% if (!completada) { %>
+
+                    <form action="/leccion/<%= leccion.id_leccion %>/completar" method="POST">
+                        <button type="submit" class="btn-completar">
+                            ✓ Marcar como completada
+                        </button>
+                    </form>
+
+                <% } else { %>
+
+                    <span class="leccion-completada">✔ Completada</span>
+
+                <% } %>
+
+            <% } %>
+
+        </div>
+
+        <div class="contenido-texto">
+            <p><%= leccion.contenido %></p>
+        </div>
+
+    </section>
+
+    <div class="navegacion-leccion">
+
+        <a href="/modulo/<%= leccion.id_modulo %>/lecciones"
+           class="btn-volver">
+            ← Volver a las lecciones
+        </a>
+
+        <% if (siguienteLeccion.length > 0) { %>
+
+            <a href="/leccion/<%= siguienteLeccion[0].id_leccion %>"
+               class="btn-siguiente">
+                Siguiente lección →
+            </a>
+
+        <% } %>
+
+    </div>
+
+</main>
+
+</body>
+</html>

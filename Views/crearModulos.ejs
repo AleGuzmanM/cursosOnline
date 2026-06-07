@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Crear curso</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <a href="/inicio">EduCurso</a>
+    </div>
+
+    <nav>
+        <ul>
+            <li><a href="/admin">Panel admin</a></li>
+            <li><a href="/cursos">Explorar cursos</a></li>
+
+            <% if (usuario) { %>
+                <li><a href="/logout">Cerrar sesión</a></li>
+            <% } else { %>
+                <li><a href="/login">Iniciar sesión</a></li>
+            <% } %>
+        </ul>
+    </nav>
+</header>
+
+<main class="crear-curso-container">
+    <div class="contenedor-modulos">
+
+    <!-- FORMULARIO -->
+    <div class="crear-curso-card">
+
+        <h1>Crear módulos</h1>
+
+        <form action="/admin/modulo/crear" method="POST">
+
+            <input type="hidden" name="id_curso" value="<%= id_curso %>">
+
+            <label>Nombre del módulo</label>
+            <input type="text" name="titulo" required>
+
+            <label>Descripción</label>
+            <textarea name="descripcion"></textarea>
+
+            <label>Orden</label>
+            <input type="number" name="orden_modulo" required>
+
+            <button type="submit" class="btn-crear">
+                Agregar módulo
+            </button>
+
+        </form>
+
+    </div>
+
+    <!-- MÓDULOS CREADOS -->
+    <div class="modulos-panel">
+
+        <h3>Módulos creados</h3>
+
+        <div class="lista-modulos">
+
+            <% modulos.forEach(m => { %>
+
+                <div class="modulo-admin">
+
+                    <div class="numero-modulo">
+                        Módulo <%= m.orden_modulo %>
+                    </div>
+
+                    <div class="modulo-admin-info">
+                        <h4><%= m.titulo %></h4>
+                
+                    </div>
+
+                    <a href="/admin/modulo/<%= m.id_modulo %>/lecciones"
+                       class="btn-crear-leccion">
+                        Crear lecciones
+                    </a>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+
+    </div>
+
+</div>
+
+</main>
+
+</body>
+</html>
